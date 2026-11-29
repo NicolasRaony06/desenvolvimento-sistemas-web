@@ -1,5 +1,6 @@
 from django.db import models
 from django.core.validators import MinLengthValidator, FileExtensionValidator
+from django.conf import settings
 from .validators import *
 
 # Create your models here.
@@ -32,6 +33,7 @@ class Book(models.Model):
     )
     available = models.BooleanField(default=True)
     categories = models.ManyToManyField("Category", related_name="books", blank=True)
+    registered_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="books")
 
     class Meta:
         ordering = ['title']

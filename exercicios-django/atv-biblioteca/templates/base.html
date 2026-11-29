@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +8,9 @@
 </head>
 <body>
     <header style="display:flex; flex-direction:row; padding: 5px 15px">
+        {% if user.is_authenticated %}
+            <h1 style="font-size: 1.5em">Bem vindo, {{user.first_name}}!</h1>
+        {% endif %}
         <nav class="nav nav-pills nav-fill" style="margin-left:auto">
             {% if user.is_authenticated %}
                 <form action="{% url "users:logout" %}" method='POST'>
