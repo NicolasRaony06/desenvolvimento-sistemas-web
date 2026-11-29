@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404, get_list_or_40
 from django.urls import reverse_lazy
 from django.http import HttpResponseBadRequest
 from django.views.generic import ListView, CreateView, UpdateView, DetailView, DeleteView
+from django.contrib.auth.mixins import LoginRequiredMixin
 from .forms import BookForm, AuthorForm
 from .models import Book, Author
 
@@ -30,12 +31,12 @@ class BookFormValidMixin:
         author_id = form.cleaned_data['authors'].first()
         return redirect('library:view_author_detailed', author_id.id)
 
-class BookRegisterView(BookFormValidMixin, CreateView):
+class BookRegisterView(LoginRequiredMixin, BookFormValidMixin, CreateView):
     model = Book
     form_class = BookForm
     template_name = 'book/register_edit.html'
 
-class BookEditView(BookFormValidMixin, UpdateView):
+class BookEditView(LoginRequiredMixin, BookFormValidMixin, UpdateView):
     model = Book
     form_class = BookForm
     template_name = 'book/register_edit.html'
@@ -44,7 +45,7 @@ class BookEditView(BookFormValidMixin, UpdateView):
 #     books = Book.objects.prefetch_related('authors')
 #     return render(request, 'book/view.html', {'books': books})
 
-class BooksView(ListView):
+class BooksView(LoginRequiredMixin, ListView):
     model = Book
     template_name = 'book/view.html'
     context_object_name = 'books'
@@ -57,7 +58,7 @@ class BooksView(ListView):
         context['books_available'] = Book.objects.filter(available=True).count()
         return context
 
-class BookDeleteView(DeleteView):
+class BookDeleteView(LoginRequiredMixin, DeleteView):
     model = Book
     template_name = "book/delete.html"
     success_url = reverse_lazy("library:view_books")
@@ -75,7 +76,7 @@ class BookDeleteView(DeleteView):
 
 #     return render(request, 'author/view_detailed.html', {'authors': authors})
 
-class AuthorDetailedView(DetailView):
+class AuthorDetailedView(LoginRequiredMixin, DetailView):
     model = Author
     template_name = "author/view_detailed.html"
 
@@ -89,7 +90,7 @@ class AuthorDetailedView(DetailView):
 #         form = AuthorForm()
 #     return render(request, 'author/register.html', {'form': form})
 
-class AuthorRegisterView(CreateView):
+class AuthorRegisterView(LoginRequiredMixin, CreateView):
     model = Author
     form_class = AuthorForm
     template_name = "author/register.html"
