@@ -100,7 +100,13 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+# Authentication
+
 AUTH_USER_MODEL = 'users.User'
+
+LOGIN_URL = 'users:login'
+LOGIN_REDIRECT_URL = 'library:view_books'
+LOGOUT_REDIRECT_URL = 'users:login'
 
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/

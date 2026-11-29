@@ -22,8 +22,9 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', RedirectView.as_view(pattern_name='library:view_books')),
     path('library/', include('library.urls')),
-    path('', RedirectView.as_view(pattern_name='library:view_books'))
+    path('users/', include('users.urls')),
 ]
 
 if settings.DEBUG:
