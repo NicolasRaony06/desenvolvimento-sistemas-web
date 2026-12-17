@@ -7,6 +7,15 @@
     <form method="post" enctype="multipart/form">
         {% csrf_token %}
         {{form.as_div}}
+
+        <h2>Ingressos</h2>
+        {{formset.management_form}}
+        {{formset.non_field_errors}}
+
+        {% for ticket_form in formset %}
+            {{ticket_form}}
+        {% endfor %}
+        
         <button type="submit">Editar</button>
     </form>
     <a href="{% url "event:index" %}">Cancelar</a>

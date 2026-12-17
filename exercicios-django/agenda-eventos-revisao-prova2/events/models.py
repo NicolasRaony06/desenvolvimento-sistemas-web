@@ -20,7 +20,7 @@ class Event(models.Model):
         return f"{self.title} {self.date}"
 
 class Ticket(models.Model):
-    event = models.ForeignKey("ingresso", on_delete=models.CASCADE, related_name='tickets')
+    event = models.ForeignKey(Event, verbose_name='evento', on_delete=models.CASCADE, related_name='tickets')
     name = models.CharField('nome', max_length=50)
     price = models.DecimalField('preco', max_digits=8, decimal_places=2, validators=([MinValueValidator(0)]))
 

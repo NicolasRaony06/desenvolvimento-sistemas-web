@@ -15,6 +15,13 @@
     {% else %}
         <p>Online: Não</p>
     {% endif %}
+    
     <a href="{% url "event:update" event.id %}">Editar</a>
     <a href="{% url "event:delete" event.id %}">Deletar</a>
+
+    <h2>Ingressos</h2>
+    {% for ticket in event.tickets.all %}
+        <p>{{ticket.name}}</p>
+        <p>{{ticket.price}}</p>
+    {% endfor %}
 {% endblock body %}

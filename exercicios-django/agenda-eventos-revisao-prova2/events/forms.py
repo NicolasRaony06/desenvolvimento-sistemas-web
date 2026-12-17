@@ -1,6 +1,6 @@
 from django import forms
 from django.core.exceptions import ValidationError
-from .models import Event
+from .models import Event, Ticket
 
 class EventForm(forms.ModelForm):
     class Meta:
@@ -21,4 +21,15 @@ class EventForm(forms.ModelForm):
         title = self.cleaned_data.get('title')
         return title.strip()
 
+TicketFormSet = forms.inlineformset_factory(
+    Event,
+    Ticket,
+    fields = ['name', 'price'],
+    extra=1,
+    min_num=1,
+    validate_min=True,
+    can_delete=True
+)
+
+    
     

@@ -1,12 +1,37 @@
-from django.shortcuts import render
+from django.db import transaction
+from django.shortcuts import render, redirect
 from django.utils import timezone
 from django.urls import reverse_lazy, reverse
 from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
 from .models import Event
-from .forms import EventForm
+from .forms import EventForm, TicketFormSet
 
 # Create your views here.
-class EventCreateView(CreateView):
+
+class TicketFormSetMixin:
+    def get_formset(self):
+        if self.request.method == 'POST':
+            return TicketFormSet(self.request.POST, instance=self.object)
+        return TicketFormSet(instance=self.object)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["formset"] = self.get_formset()
+
+        return context
+
+    def form_valid(self, form):
+        formset = self.get_formset()
+        if not formset.is_valid():
+            return self.form_invalid(form)
+
+        with transaction.atomic():
+            self.object = form.save()
+            formset.instance = self.object
+            formset.save()
+        return redirect(self.get_success_url())
+    
+class EventCreateView(TicketFormSetMixin, CreateView):
     model = Event
     form_class = EventForm
     template_name = 'event/create.html'
@@ -27,7 +52,7 @@ class EventDetailView(DetailView):
     model = Event
     template_name = 'event/detail.html'
 
-class EventUpdateView(UpdateView):
+class EventUpdateView(TicketFormSetMixin, UpdateView):
     model = Event
     form_class = EventForm
     template_name = 'event/update.html'
