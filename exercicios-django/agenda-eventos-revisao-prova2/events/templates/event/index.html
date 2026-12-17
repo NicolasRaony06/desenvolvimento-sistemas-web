@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Eventos{% endblock title %}
+
+{% block body %}
+    <h1>Lista de Eventos</h1>
+    <a href="{% url "event:register" %}">Cadastrar Evento</a>
+    {% for event in events %}
+        <div>
+            <h2>{{event.title}}</h2>
+            {% if event.banner %}
+                <img src="{{event.banner.url}}" alt="Banner do evento" style="width: 100px;">
+            {% endif %}
+            <p>{{event.date}}</p>
+            <p>{{event.capacity}}</p>
+            {% if event.is_online %}
+                <p>Online: Sim</p>
+                <p><a href="{{event.link}}">Link</a></p>
+            {% else %}
+                <p>Online: Não</p>
+            {% endif %}
+        </div>
+    {% endfor %}
+{% endblock body %}
