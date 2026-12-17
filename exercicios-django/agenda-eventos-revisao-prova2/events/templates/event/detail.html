@@ -5,7 +5,7 @@
 {% block body %}
     <h1>{{event.title}}</h1>
     {% if event.banner %}
-        <img src="{{event.banner.url}}" alt="Banner do evento" style="width: 100px;">
+        <img src="{{event.banner.url}}" alt="Banner do evento" style="width: 400px;">
     {% endif %}
     <p>{{event.date}}</p>
     <p>{{event.capacity}}</p>
@@ -16,4 +16,5 @@
         <p>Online: Não</p>
     {% endif %}
     <a href="{% url "event:update" event.id %}">Editar</a>
+    <a href="{% url "event:delete" event.id %}">Deletar</a>
 {% endblock body %}
