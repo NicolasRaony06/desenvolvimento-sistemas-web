@@ -1,10 +1,11 @@
 from django.urls import path
 from django.http import HttpResponse
-from .views import EventRegisterView, EventListView
+from .views import EventCreateView, EventListView, EventDetailView
 
 app_name = 'event'
 
 urlpatterns = [
     path('', EventListView.as_view(), name="index"),
-    path('register/', EventRegisterView.as_view(), name="register"),
+    path('new/', EventCreateView.as_view(), name="create"),
+    path('detail/<int:pk>/', EventDetailView.as_view(), name="detail"),
 ]

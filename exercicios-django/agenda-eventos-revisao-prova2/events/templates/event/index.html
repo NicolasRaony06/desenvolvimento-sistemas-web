@@ -4,10 +4,10 @@
 
 {% block body %}
     <h1>Lista de Eventos</h1>
-    <a href="{% url "event:register" %}">Cadastrar Evento</a>
+    <a href="{% url "event:create" %}">Cadastrar Evento</a>
     {% for event in events %}
         <div>
-            <h2>{{event.title}}</h2>
+            <h2><a href="{% url "event:detail" event.id %}">{{event.title}}</a></h2>
             {% if event.banner %}
                 <img src="{{event.banner.url}}" alt="Banner do evento" style="width: 100px;">
             {% endif %}
