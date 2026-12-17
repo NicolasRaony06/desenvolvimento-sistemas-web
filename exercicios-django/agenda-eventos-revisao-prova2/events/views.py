@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from django.utils import timezone
 from django.urls import reverse_lazy, reverse
-from django.views.generic import CreateView, ListView, DetailView
+from django.views.generic import CreateView, ListView, DetailView, UpdateView
 from .models import Event
 from .forms import EventForm
 
@@ -26,3 +26,9 @@ class EventListView(ListView):
 class EventDetailView(DetailView):
     model = Event
     template_name = 'event/detail.html'
+
+class EventUpdateView(UpdateView):
+    model = Event
+    form_class = EventForm
+    template_name = 'event/update.html'
+    success_url = reverse_lazy('event:index')

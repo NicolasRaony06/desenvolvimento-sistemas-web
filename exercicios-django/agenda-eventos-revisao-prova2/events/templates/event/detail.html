@@ -15,4 +15,5 @@
     {% else %}
         <p>Online: Não</p>
     {% endif %}
+    <a href="{% url "event:update" event.id %}">Editar</a>
 {% endblock body %}

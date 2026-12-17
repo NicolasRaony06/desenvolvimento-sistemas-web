@@ -7,7 +7,7 @@ class EventForm(forms.ModelForm):
         model = Event
         fields = ['title', 'date', 'capacity', 'is_online', 'link', 'banner']
         widgets = {
-            'date': forms.DateInput(attrs={'type': 'date'}, format="%d-%m-%Y")
+            'date': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d')
         }
 
     def clean(self):

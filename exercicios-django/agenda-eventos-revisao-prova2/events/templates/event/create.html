@@ -4,6 +4,7 @@
 
 {% block body %}
     <h1>Registrar Evento</h1>
+    {{ form.non_field_errors }}
     <form method="post" enctype='multipart/form-data'>
         {% csrf_token %}
         {{form.as_div}}
