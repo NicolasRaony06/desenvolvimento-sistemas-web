@@ -6,6 +6,18 @@
     <title>{% block title %}{% endblock title %}</title>
 </head>
 <body>
+    <header>
+        {% if user.is_authenticated %}
+            <h1>Seja bem vindo, {{user.get_username}}</h1>
+            <form action='{% url "users:logout" %}' method="post">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        {% else %}
+            <a href="{% url "users:login" %}">Login</a>
+            <a href="{% url "users:signup" %}">Cadastrar</a>
+        {% endif %}
+    </header>
     {% block body %}{% endblock body %}
 </body>
 </html>
