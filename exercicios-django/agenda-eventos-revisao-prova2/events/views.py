@@ -3,6 +3,7 @@ from django.shortcuts import render, redirect
 from django.utils import timezone
 from django.urls import reverse_lazy, reverse
 from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from .models import Event
 from .forms import EventForm, TicketFormSet
 
@@ -30,8 +31,13 @@ class TicketFormSetMixin:
             formset.instance = self.object
             formset.save()
         return redirect(self.get_success_url())
+
+class AuthorRequiredMixin(UserPassesTestMixin):
+    def test_func(self):
+        obj = self.get_object()
+        return self.request.user == obj.author
     
-class EventCreateView(TicketFormSetMixin, CreateView):
+class EventCreateView(LoginRequiredMixin, TicketFormSetMixin, CreateView):
     model = Event
     form_class = EventForm
     template_name = 'event/create.html'
@@ -40,6 +46,10 @@ class EventCreateView(TicketFormSetMixin, CreateView):
     def get_success_url(self):
         return reverse('event:detail', kwargs={'pk': self.object.id})
 
+    def form_valid(self, form):
+        form.instance.author = self.request.user
+        return super().form_valid(form)
+    
 class EventListView(ListView):
     model = Event
     template_name = 'event/index.html'
@@ -52,13 +62,13 @@ class EventDetailView(DetailView):
     model = Event
     template_name = 'event/detail.html'
 
-class EventUpdateView(TicketFormSetMixin, UpdateView):
+class EventUpdateView(LoginRequiredMixin, AuthorRequiredMixin, TicketFormSetMixin, UpdateView):
     model = Event
     form_class = EventForm
     template_name = 'event/update.html'
     success_url = reverse_lazy('event:index')
 
-class EventDeleteView(DeleteView):
+class EventDeleteView(LoginRequiredMixin, AuthorRequiredMixin, DeleteView):
     model = Event
     template_name = 'event/delete.html'
     success_url = reverse_lazy('event:index')
