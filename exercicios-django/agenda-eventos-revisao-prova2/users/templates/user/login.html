@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Signup{% endblock title %}
+
+{% block body %}
+    <form method="post">
+        {% csrf_token %}
+        {{form.as_div}}
+        <input type="hidden" name="next" value="{{next}}">
+        <button type="submit">Logar</button>
+    </form>
+    <p>Não tem cadastro? <a href="{% url "users:signup" %}">Cadastre-se</a></p>
+{% endblock body %}
